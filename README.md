@@ -1,25 +1,47 @@
-# Abdullah Belal: architectural portfolio (frontend only)
+<div align="center">
 
-React 19, Vite, Tailwind CSS v4. No backend: the contact form opens a WhatsApp or email draft.
+# Abdullah Belal
 
-## Run (Node.js 20.19+ or 22.12+)
+**Civil Engineering & Architectural Design Portfolio**
 
-    npm install
-    npm run dev       # http://localhost:5173
-    npm run build     # output in dist/
-    npm run preview
+### [View Live Website](https://abdullah-architectural-portfolio.vercel.app)
 
-## Edit content
+React 19 · Vite · Tailwind CSS v4
 
-Everything is in `src/data/`. The name, contact details and title are also repeated in `index.html` (meta tags and JSON-LD).
+</div>
 
-## After buying the domain
+---
 
-- Copy `.env.example` to `.env.production`, set `VITE_SITE_URL=https://your-domain`, rebuild. This adds canonical, og:url, absolute og:image, sitemap.xml and the robots.txt sitemap line.
-- Add `"url"` and `"image"` to the JSON-LD in `index.html`.
-- Verify the domain in Google Search Console and submit the sitemap.
-- Test the share preview, structured data and Lighthouse on the live site.
+## Overview
 
-## Known SEO limit
+A responsive architectural portfolio presenting 2D floor plans, 3D floor plans and residential design work, in a deep navy and warm gold identity.
 
-Projects use `#project-slug` links, which search engines treat as part of the home page. Separate indexable project pages need path routing plus prerendering.
+## Highlights
+
+- Self-drawing blueprint hero and animated house logo
+- Project gallery with category filters, detail views and lightbox
+- Contact form that opens a ready-made WhatsApp or email draft
+- Responsive layout with reduced-motion support
+
+## Getting Started
+
+Requires Node.js 20.19+ or 22.12+.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production output in dist/
+npm run preview   # preview the build
+```
+
+## Editing Content
+
+Website content lives in `src/data/`. The name, title and contact details are also repeated in `index.html` (meta tags and JSON-LD).
+
+---
+
+<div align="center">
+
+© 2026 Abdullah Belal. All rights reserved.
+
+</div>
