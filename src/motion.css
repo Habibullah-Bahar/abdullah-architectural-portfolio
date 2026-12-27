@@ -1,0 +1,117 @@
+/* ---------- 1. Blueprint drawing sequence (--d delay, --t duration) ---------- */
+.blueprint .draw { stroke-dasharray: 1; animation: fp-draw var(--t, 0.6s) ease var(--d, 0s) both; }
+@keyframes fp-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  2% { opacity: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fp-fade { from { opacity: 0; } }
+.fp-walls-exterior { --d: 0.1s; --t: 0.9s; }
+.fp-walls-interior { --d: 0.9s; --t: 0.8s; }
+.fp-doors, .fp-windows { --d: 1.6s; }
+.fp-stair { --d: 2.1s; --t: 0.4s; }
+.fp-labels, .fp-furniture { animation: fp-fade 0.5s ease 2.7s both; }
+.fp-dimensions, .fp-annotations { --d: 3.1s; --t: 0.9s; }
+.blueprint .fp-dimensions text, .blueprint .fp-annotations text { animation: fp-fade 0.5s ease 3.8s both; }
+
+/* ---------- 2. Spotlight and grid depth ---------- */
+.hero-spot, .hero-depth { pointer-events: none; position: absolute; }
+.hero-depth {
+  inset: -20px;
+  background-image:
+    linear-gradient(to right, rgb(92 119 148 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(92 119 148 / 0.09) 1px, transparent 1px);
+  background-size: 120px 120px;
+  transition: transform 0.2s linear;
+}
+.hero-spot {
+  top: 0; left: 0; width: 360px; height: 360px; overflow: hidden; opacity: 0;
+  background: radial-gradient(circle, rgb(201 164 92 / 0.09), rgb(92 119 148 / 0.07) 40%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 20%, transparent 70%);
+  transition: opacity 0.4s;
+}
+.hero-spot.is-on { opacity: 1; }
+.hero-spot-grid {
+  position: absolute; top: 0; left: 0; width: 2560px; height: 1400px;
+  background-image:
+    linear-gradient(to right, rgb(201 164 92 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(201 164 92 / 0.09) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* ---------- 3. Blueprint hover ---------- */
+.fp-zone { fill: #c9a45c; fill-opacity: 0; stroke: #c9a45c; stroke-opacity: 0; transition: fill-opacity 0.2s, stroke-opacity 0.2s; }
+.fp-room:hover .fp-zone { fill-opacity: 0.08; stroke-opacity: 0.8; }
+.blueprint .fp-size { transition: fill 0.2s; }
+.blueprint .fp-room:hover .fp-size { fill: #c9a45c; display: block; }
+.fp-room text { pointer-events: none; }
+.fp-dimensions path { transition: stroke-width 0.25s, filter 0.25s; }
+.blueprint:has(.fp-room:hover) .fp-dimensions path { stroke-width: 1.6; filter: brightness(1.25); }
+@media (hover: none) { .fp-room { cursor: pointer; } }
+
+/* ---------- 4. Floating decorations ---------- */
+.float-deco {
+  position: absolute; display: none; pointer-events: none;
+  fill: none; stroke: #c9a45c; stroke-width: 1.2; opacity: 0.55;
+  animation: float 8s ease-in-out infinite alternate;
+}
+.float-deco-b { animation-duration: 11s; animation-delay: -4s; }
+@media (min-width: 1024px) { .float-deco { display: block; } }
+@keyframes float { to { translate: 0 -8px; } }
+.is-offscreen .float-deco { animation-play-state: paused; }
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s,
+    translate 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.1s;
+}
+.btn:hover, .btn:focus-visible { box-shadow: 0 0 0 1px #c9a45c, 0 0 18px rgb(201 164 92 / 0.25); }
+.btn:active { scale: 0.98; }
+
+/* ---------- 6. Mobile menu ---------- */
+.mobile-menu {
+  visibility: hidden; opacity: 0; translate: 0 -10px;
+  transition: opacity 0.22s, translate 0.22s, visibility 0s 0.22s;
+}
+.mobile-menu.is-open { visibility: visible; opacity: 1; translate: 0; transition: opacity 0.22s, translate 0.22s; }
+
+/* ---------- 7. Scroll reveal variants: <Reveal from="left|right|fade"> ---------- */
+.reveal-left:not(.is-visible) { transform: translateX(-18px); }
+.reveal-right:not(.is-visible) { transform: translateX(18px); }
+.reveal-fade:not(.is-visible) { transform: none; }
+.reveal .dim-line { clip-path: inset(0 100% 0 0); transition: clip-path 0.5s ease 0.3s; }
+.reveal.is-visible .dim-line { clip-path: inset(0); }
+
+/* ---------- Reduced motion: finished drawing, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .blueprint .draw, .blueprint text, .fp-labels, .fp-furniture, .float-deco { animation: none !important; }
+  .blueprint .draw { stroke-dasharray: none; }
+  .hero-spot, .hero-depth { display: none; }
+  .btn, .mobile-menu, .mobile-menu.is-open { transition: none; }
+  .reveal:not(.is-visible) { transform: none; }
+  .reveal .dim-line { clip-path: none; transition: none; }
+}
+
+/* ---------- 8. Button styles: gold fills from the left ---------- */
+.btn-primary, .btn-outline, .btn-dark {
+  background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size 0.3s, color 0.2s, border-color 0.2s, box-shadow 0.2s, translate 0.2s, scale 0.1s;
+}
+.btn-primary { background-image: linear-gradient(#f5f4f0, #f5f4f0); }
+.btn-outline { background-image: linear-gradient(#c9a45c, #c9a45c); }
+.btn-dark { background-image: linear-gradient(#0e2238, #0e2238); border-color: #0e2238; color: #0e2238; }
+:is(.btn-primary, .btn-outline, .btn-dark):is(:hover, :focus-visible) { background-size: 100% 100%; }
+.btn-outline:is(:hover, :focus-visible) { color: #081726; border-color: #c9a45c; }
+.btn-dark:is(:hover, :focus-visible) { color: #f5f4f0; }
+
+/* ---------- 9. Contact form ---------- */
+.contact-dark .field { background: #081726; color: #f5f4f0; border-color: #5c7794; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.contact-dark .field::placeholder { color: #8d9aab; }
+.contact-dark .field:focus { background: #0e2238; border-color: #c9a45c; box-shadow: 0 0 0 3px rgb(201 164 92 / 0.25); }
+.contact-dark .field[aria-invalid='true'] { border-color: #ffb4a9; }
+.stagger { opacity: 0; translate: 0 10px; transition: opacity 0.4s, translate 0.4s; transition-delay: calc(var(--i) * 70ms); }
+.reveal.is-visible .stagger { opacity: 1; translate: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .stagger { opacity: 1; translate: 0; transition: none; }
+  .btn-primary, .btn-outline, .btn-dark { transition: none; }
+}

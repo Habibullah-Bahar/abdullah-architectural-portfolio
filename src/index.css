@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens (colors + font) ---------- */
+@theme {
+  --color-ink: #101c2c;      /* primary dark background */
+  --color-slate: #202a35;    /* secondary dark background */
+  --color-paper: #f7f8fa;    /* light background */
+  --color-brass: #c9a46a;    /* accent */
+  --color-text: #252525;     /* primary text on light */
+  --color-muted: #5b6470;    /* secondary text on light (AA contrast) */
+  --color-mist: #b4bdc8;     /* secondary text on dark */
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  /* Navbar + Hero tokens */
+  --color-navy: #081726;
+  --color-navy-2: #0e2238;
+  --color-gold: #c9a45c;
+  --color-offwhite: #f5f4f0;
+  --color-charcoal: #23282f;
+  --color-blueprint: #5c7794;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* space for the sticky navbar */
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-paper);
+  overflow-x: hidden;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll reveal (used with the Reveal component) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Light grid paper texture for the hero */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Navbar + Hero ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-[2px] border px-6 text-center text-[0.9375rem] font-bold transition-colors duration-200;
+  }
+  .btn-primary { @apply border-gold bg-gold text-navy hover:border-offwhite hover:bg-offwhite; }
+  .btn-outline { @apply border-white/35 text-offwhite hover:border-gold hover:text-gold; }
+
+  .nav-link { @apply relative block py-2 text-sm font-medium text-mist transition-colors hover:text-offwhite; }
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-[5px] origin-left scale-x-0 border-x border-b border-gold transition-transform duration-200;
+  }
+  .nav-link:hover::after, .nav-link[aria-current]::after { @apply scale-x-100; }
+  .nav-link[aria-current] { @apply text-offwhite; }
+
+  .skip-link { @apply absolute left-4 top-2 z-10 -translate-y-24 bg-gold px-4 py-3 text-navy focus:translate-y-0; }
+
+  .hero-title { font-stretch: 100%; }
+  @media (min-width: 768px) { .hero-title { font-stretch: 112%; } }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(92 119 148 / 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(92 119 148 / 0.16) 1px, transparent 1px),
+      linear-gradient(to right, rgb(92 119 148 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(92 119 148 / 0.08) 1px, transparent 1px);
+    background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px;
+  }
+  .hero-glow {
+    @apply pointer-events-none absolute inset-0;
+    background: radial-gradient(ellipse 50% 55% at 75% 45%, rgb(92 119 148 / 0.22), transparent 70%);
+  }
+
+  /* Blueprint */
+  .blueprint { fill: none; stroke-linecap: square; }
+  .blueprint text { fill: #f5f4f0; stroke: none; font-size: 12px; font-weight: 500; text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .blueprint .fp-size { fill: #b4bdc8; font-size: 10px; }
+  .fp-walls-exterior { stroke: #f5f4f0; stroke-width: 6; }
+  .fp-walls-interior { stroke: #f5f4f0; stroke-width: 3; }
+  .fp-doors { stroke: #c9a45c; stroke-width: 1.5; }
+  .fp-windows { stroke: #c9a45c; stroke-width: 1.2; }
+  .fp-windows rect { fill: #081726; }
+  .fp-furniture, .fp-stair { stroke: #5c7794; stroke-width: 1.2; }
+  .fp-stair-arrow, .fp-dimensions, .fp-annotations { stroke: #c9a45c; stroke-width: 1; }
+  .blueprint .fp-dimensions text, .blueprint .fp-annotations text { fill: #c9a45c; }
+
+  /* Simplified plan with larger labels on phones */
+  @media (max-width: 639px) {
+    .fp-furniture, .fp-detail, .fp-size { display: none; }
+    .blueprint text { font-size: 19px; }
+  }
+}
+
+/* ---------- About + Services ---------- */
+@layer components {
+  .sheet-grid {
+    background-image:
+      linear-gradient(to right, rgb(14 34 56 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(14 34 56 / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* About: gold corner marks on a drawing-sheet frame */
+  .about-sheet { @apply relative; }
+  .about-sheet::before, .about-sheet::after {
+    content: '';
+    @apply pointer-events-none absolute size-6 border-gold;
+  }
+  .about-sheet::before { @apply -left-px -top-px border-l-2 border-t-2; }
+  .about-sheet::after { @apply -bottom-px -right-px border-b-2 border-r-2; }
+
+  /* Corner crop marks, like a drawing sheet */
+  .service-card { @apply relative transition-colors duration-300 hover:bg-offwhite focus-within:bg-offwhite; }
+  .service-card::before, .service-card::after {
+    content: '';
+    @apply absolute size-5 border-gold opacity-0 transition-opacity duration-300;
+  }
+  .service-card::before { @apply left-2 top-2 border-l-2 border-t-2; }
+  .service-card::after { @apply bottom-2 right-2 border-b-2 border-r-2; }
+  .service-card:hover::before, .service-card:hover::after,
+  .service-card:focus-within::before, .service-card:focus-within::after { @apply opacity-100; }
+  .service-icon { @apply transition-transform duration-300 group-hover:-translate-y-1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .service-card::before, .service-card::after, .service-icon { transition: none; }
+}
+
+/* ---------- Projects ---------- */
+@layer components {
+  .project-card { @apply transition-colors hover:border-gold; }
+  .lightbox[open] { @apply m-0 flex h-dvh max-h-none w-screen max-w-none flex-col bg-navy text-offwhite; }
+}
+
+/* ---------- Skills, Process, Contact ---------- */
+@layer components {
+  .hatch { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 10px); }
+  .field { @apply min-h-12 w-full min-w-0 rounded-[2px] border border-[#7a7f87] bg-white px-3 py-2 text-base text-charcoal aria-invalid:border-[#a3362a]; }
+  /* dimension line through the stage numbers: vertical on phones, horizontal on desktop */
+  .process { @apply relative; }
+  .process::before { content: ''; @apply absolute bottom-0 left-[18px] top-0 w-px origin-top scale-y-0 bg-gold transition-transform duration-700; }
+  .process.is-visible::before { @apply scale-y-100; }
+  @media (min-width: 1024px) {
+    .process::before { @apply bottom-auto left-0 right-0 top-[18px] h-px w-auto origin-left scale-x-0 scale-y-100; }
+    .process.is-visible::before { @apply scale-x-100; }
+  }
+}
+:is(#about, #services, #projects) :focus-visible { outline-color: var(--color-navy-2); }
+@media (prefers-reduced-motion: reduce) { .process::before { scale: 1; transform: none; transition: none; } }
